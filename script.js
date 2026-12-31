@@ -287,3 +287,124 @@ songPlayer.addEventListener("pause", () => {
 songPlayer.addEventListener("ended", () => {
   playerDisc.classList.remove("playing");
 });
+
+
+/* =====================================
+   FINAL VOICE MESSAGE PLAYER
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const voiceMessage =
+    document.getElementById("voiceMessage");
+
+  const voicePlayButton =
+    document.getElementById("voicePlayButton");
+
+  const voicePlayLabel =
+    document.getElementById("voicePlayLabel");
+
+  const voiceStatus =
+    document.getElementById("voiceStatus");
+
+  if (!voiceMessage || !voicePlayButton || !voicePlayLabel) {
+    return;
+  }
+
+  function updatePlayingState() {
+
+    voicePlayButton.classList.add("is-playing");
+
+    voicePlayButton.setAttribute(
+      "aria-label",
+      "Pause voice message"
+    );
+
+    voicePlayLabel.textContent = "Pause voice message";
+
+    if (voiceStatus) {
+      voiceStatus.textContent =
+        "Now playing your voice message.";
+    }
+
+  }
+
+  function updatePausedState() {
+
+    voicePlayButton.classList.remove("is-playing");
+
+    voicePlayButton.setAttribute(
+      "aria-label",
+      "Play voice message"
+    );
+
+    voicePlayLabel.textContent = "Play voice message";
+
+    if (voiceStatus) {
+      voiceStatus.textContent =
+        "Your voice message is ready.";
+    }
+
+  }
+
+  voicePlayButton.addEventListener("click", async () => {
+
+    if (voiceMessage.paused) {
+
+      try {
+
+        await voiceMessage.play();
+
+      } catch (error) {
+
+        console.error(
+          "Voice playback error:",
+          error
+        );
+
+        if (voiceStatus) {
+          voiceStatus.textContent =
+            "Unable to play audio. Please try again.";
+        }
+
+      }
+
+    } else {
+
+      voiceMessage.pause();
+
+    }
+
+  });
+
+  voiceMessage.addEventListener(
+    "play",
+    updatePlayingState
+  );
+
+  voiceMessage.addEventListener(
+    "pause",
+    updatePausedState
+  );
+
+  voiceMessage.addEventListener(
+    "ended",
+    updatePausedState
+  );
+
+  voiceMessage.addEventListener("error", () => {
+
+    if (voiceStatus) {
+      voiceStatus.textContent =
+        "Audio could not be loaded. Please check the audio file.";
+    }
+
+    console.error(
+      "Audio source error:",
+      voiceMessage.currentSrc
+    );
+
+  });
+
+});
+
