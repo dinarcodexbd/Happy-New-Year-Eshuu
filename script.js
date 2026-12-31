@@ -71,20 +71,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     video.currentTime = 0;
 
-    video.play().then(() => {
+video.muted = false;
+video.volume = 1;
 
-      // Video successfully started
+video.play().then(() => {
 
-    }).catch(() => {
+    introControls.style.display = "none";
 
-      // If browser blocks playback,
-      // show the Start Surprise button.
+}).catch((error) => {
 
-      introControls.style.display = "flex";
+    console.error("Video playback failed:", error);
 
-    });
+    introControls.style.display = "flex";
 
-  }
+    startIntro.textContent = "Try Again";
+
+});
+
+  
 
 
   /* ===============================
@@ -130,19 +134,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* ===============================
-     INITIAL AUTOPLAY
-  =============================== */
 
-  video.play().then(() => {
+/* ==============================
+   INITIAL VIDEO STATE
+============================== */
 
-    introControls.style.display = "none";
+video.pause();
 
-  }).catch(() => {
+video.muted = false;
 
-    introControls.style.display = "flex";
+video.volume = 1;
 
-  });
+introControls.style.display = "flex";
+
+skipIntro.hidden = true;
+
+replayIntro.hidden = true;
+  
 
 
   /* ===============================
