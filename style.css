@@ -1280,3 +1280,48 @@ audio {
 
 }
 
+/* =================================
+   FIREWORKS VIDEO FIX
+================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.fireworks-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+
+.hero-overlay {
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-vignette {
+    z-index: 2;
+    pointer-events: none;
+}
+
+.welcome-text {
+    z-index: 3;
+}
+
+.intro-controls {
+    z-index: 5;
+}
+
+.skip-button,
+.replay-button {
+    z-index: 6;
+}  
+
