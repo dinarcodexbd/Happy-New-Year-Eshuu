@@ -354,35 +354,63 @@
 </section>
 
 
-    <!-- VOICE MESSAGE -->
-    <section class="voice-section section" id="voice">
+    
+<!-- VOICE MESSAGE -->
+<section class="voice-section section" id="voice">
 
-      <div class="section-label">ONE LAST THING</div>
+  <div class="section-label">ONE LAST THING</div>
 
-      <h2 class="section-title">
-        A Voice Just For You
-      </h2>
+  <h2 class="section-title">
+    A Voice Just For You
+  </h2>
 
-      <p class="section-description">
-        Some words are better heard than read.
-      </p>
+  <p class="section-description">
+    Some words are better heard than read.
+  </p>
 
-      <div class="voice-card">
+  <div class="voice-card">
 
-        <div class="voice-icon">♫</div>
+    <div class="voice-icon">♫</div>
 
-        <h3>A Little Voice Note</h3>
+    <h3>A Little Voice Note</h3>
 
-        <p>Press play and listen.</p>
+    <p>Press play and listen.</p>
 
-        <audio id="voiceMessage" controls preload="metadata">
-          <source src="assets/audio/voice-message.mp3" type="audio/mpeg">
-          Your browser does not support audio.
-        </audio>
+    <button
+      type="button"
+      class="voice-play-button"
+      id="voicePlayButton"
+      aria-controls="voiceMessage"
+      aria-label="Play voice message"
+    >
+      <span class="voice-play-symbol" aria-hidden="true">▶</span>
+      <span id="voicePlayLabel">Play voice message</span>
+    </button>
 
-      </div>
+    <audio
+      id="voiceMessage"
+      preload="auto"
+      playsinline
+    >
+      <source
+        src="./assets/audio/voice-message.mp3"
+        type="audio/mpeg"
+      >
+      Your browser does not support audio.
+    </audio>
 
-    </section>
+    <p
+      class="voice-status"
+      id="voiceStatus"
+      aria-live="polite"
+    >
+      Your voice message is ready.
+    </p>
+
+  </div>
+
+</section>
+
 
 
     <!-- ENDING -->
